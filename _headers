@@ -1,0 +1,18 @@
+# Cloudflare Pages / Workers static-asset response headers.
+# https://developers.cloudflare.com/pages/configuration/headers/
+#
+# The CSP starts as Report-Only: open the site, check the browser console for
+# violations, then rename the header to Content-Security-Policy to enforce it.
+# script-src keeps 'unsafe-inline' until the inline onclick handlers in
+# index.html, experience.html and experiments.html move into JS files.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: https://miro.medium.com; media-src 'self'; frame-src https://www.youtube.com https://w.soundcloud.com https://luma.com https://3dwarehouse.sketchup.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/assets/*
+  Cache-Control: public, max-age=604800
