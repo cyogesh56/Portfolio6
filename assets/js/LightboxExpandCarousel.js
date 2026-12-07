@@ -564,7 +564,7 @@
                 }
                 
                 const previewContentWrapper = document.createElement('div');
-                previewContentWrapper.innerHTML = `<p class="mb-0">${previewText}</p>`;
+                const previewP = document.createElement("p"); previewP.className = "mb-0"; previewP.textContent = previewText; previewContentWrapper.appendChild(previewP);
                 
                 textContainer.appendChild(previewContentWrapper);
                 textContainer.appendChild(fullContentWrapper);
@@ -660,7 +660,7 @@
                 }
 
                 const previewContentWrapper = document.createElement('div');
-                previewContentWrapper.innerHTML = `<p class="mb-0">${previewText}</p>`;
+                const previewP = document.createElement("p"); previewP.className = "mb-0"; previewP.textContent = previewText; previewContentWrapper.appendChild(previewP);
 
                 // The container that will manage the smooth height transition
                 const textContainer = document.createElement('div');
